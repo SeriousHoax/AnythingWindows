@@ -1,71 +1,143 @@
-# On Windows, works with admin rights only
+# Browser Cache Symlinks (For me, RamDisk created using AIM Toolkit but works for any storage)
 
-## Chrome: Delete the "Cache" folder first
+- Windows: run as admin. Delete (or rename) the original cache folder first, otherwise the link can't be created.
 
-# PowerShell method:
-New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\Google\Chrome\User Data\Default\Cache" -Target "E:\Portables\Browser Cache\Chrome-Cache"
+------------------------------------------------------------------------------------------------------
 
-New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\Google\Chrome\User Data\Default\Cache" -Target "E:\Portables\Browser Cache\Chrome-Cache"
+# Microsoft Edge
 
-# CMD method:
-mklink /D "%LOCALAPPDATA%\Google\Chrome\User Data\Default\Cache" "E:\Portables\Browser Cache\Chrome-Cache"
+## Default Profile
 
-# RamDisk Method
+### PowerShell Method (run as admin)
 
-# PowerShell method:
-New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\Google\Chrome\User Data\Default\Cache" -Target "Z:\"
+# Default Profile Caches
+New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\Microsoft\Edge\User Data\Default\Cache" -Target "Z:\Browser-Cache\Edge-Cache\Default\Cache"
+New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\Microsoft\Edge\User Data\Default\Code Cache" -Target "Z:\Browser-Cache\Edge-Cache\Default\Code Cache"
+New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\Microsoft\Edge\User Data\Default\DawnGraphiteCache" -Target "Z:\Browser-Cache\Edge-Cache\Default\DawnGraphiteCache"
+New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\Microsoft\Edge\User Data\Default\DawnWebGPUCache" -Target "Z:\Browser-Cache\Edge-Cache\Default\DawnWebGPUCache"
+New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\Microsoft\Edge\User Data\Default\GPUCache" -Target "Z:\Browser-Cache\Edge-Cache\Default\GPUCache"
+New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\Microsoft\Edge\User Data\Default\Service Worker" -Target "Z:\Browser-Cache\Edge-Cache\Default\Service Worker"
 
-# CMD method:
-mklink /D "%LOCALAPPDATA%\Google\Chrome\User Data\Default\Cache" "Z:\"
+# User Data Level Caches
+New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\Microsoft\Edge\User Data\component_crx_cache" -Target "Z:\Browser-Cache\Edge-Cache\User Data\component_crx_cache"
+New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\Microsoft\Edge\User Data\extensions_crx_cache" -Target "Z:\Browser-Cache\Edge-Cache\User Data\extensions_crx_cache"
+New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\Microsoft\Edge\User Data\GPUPersistentCache" -Target "Z:\Browser-Cache\Edge-Cache\User Data\GPUPersistentCache"
+New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\Microsoft\Edge\User Data\GrShaderCache" -Target "Z:\Browser-Cache\Edge-Cache\User Data\GrShaderCache"
+New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\Microsoft\Edge\User Data\ShaderCache" -Target "Z:\Browser-Cache\Edge-Cache\User Data\ShaderCache"
 
-## Edge: Delete the "Cache" folder first
+### CMD Method (run as admin)
 
-# PowerShell method:
-New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\Microsoft\Edge\User Data\Default\Cache" -Target "E:\Portables\Browser Cache\Edge-Cache"
+:: Default Profile Caches
+mklink /D "%LocalAppData%\Microsoft\Edge\User Data\Default\Cache" "Z:\Browser-Cache\Edge-Cache\Default\Cache"
+mklink /D "%LocalAppData%\Microsoft\Edge\User Data\Default\Code Cache" "Z:\Browser-Cache\Edge-Cache\Default\Code Cache"
+mklink /D "%LocalAppData%\Microsoft\Edge\User Data\Default\DawnGraphiteCache" "Z:\Browser-Cache\Edge-Cache\Default\DawnGraphiteCache"
+mklink /D "%LocalAppData%\Microsoft\Edge\User Data\Default\DawnWebGPUCache" "Z:\Browser-Cache\Edge-Cache\Default\DawnWebGPUCache"
+mklink /D "%LocalAppData%\Microsoft\Edge\User Data\Default\GPUCache" "Z:\Browser-Cache\Edge-Cache\Default\GPUCache"
+mklink /D "%LocalAppData%\Microsoft\Edge\User Data\Default\Service Worker" "Z:\Browser-Cache\Edge-Cache\Default\Service Worker"
 
-# CMD method:
-mklink /D "%LOCALAPPDATA%\Microsoft\Edge\User Data\Default\Cache" "E:\Portables\Browser Cache\Edge-Cache"
+:: User Data Level Caches
+mklink /D "%LocalAppData%\Microsoft\Edge\User Data\component_crx_cache" "Z:\Browser-Cache\Edge-Cache\User Data\component_crx_cache"
+mklink /D "%LocalAppData%\Microsoft\Edge\User Data\extensions_crx_cache" "Z:\Browser-Cache\Edge-Cache\User Data\extensions_crx_cache"
+mklink /D "%LocalAppData%\Microsoft\Edge\User Data\GPUPersistentCache" "Z:\Browser-Cache\Edge-Cache\User Data\GPUPersistentCache"
+mklink /D "%LocalAppData%\Microsoft\Edge\User Data\GrShaderCache" "Z:\Browser-Cache\Edge-Cache\User Data\GrShaderCache"
+mklink /D "%LocalAppData%\Microsoft\Edge\User Data\ShaderCache" "Z:\Browser-Cache\Edge-Cache\User Data\ShaderCache"
 
-# RamDisk Method
+------------------------------------------------------------------------------------------------------
 
-# PowerShell method:
-New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\Microsoft\Edge\User Data\Default\Cache" -Target "Z:\"
+# Google Chrome
 
-# CMD method:
-mklink /D "%LOCALAPPDATA%\Microsoft\Edge\User Data\Default\Cache" "Z:\"
+## Default Profile
 
-# PowerShell method:
-New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\Microsoft\Edge\User Data\Default\Code Cache" -Target "Z:\"
+### PowerShell Method (run as admin)
 
-# CMD method:
-mklink /D "%LOCALAPPDATA%\Microsoft\Edge\User Data\Default\Code Cache" "Z:\"
+# Default Profile Caches
+New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\Google\Chrome\User Data\Default\Cache" -Target "Z:\Browser-Cache\Chrome-Cache\Default\Cache"
+New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\Google\Chrome\User Data\Default\Code Cache" -Target "Z:\Browser-Cache\Chrome-Cache\Default\Code Cache"
+New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\Google\Chrome\User Data\Default\DawnGraphiteCache" -Target "Z:\Browser-Cache\Chrome-Cache\Default\DawnGraphiteCache"
+New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\Google\Chrome\User Data\Default\DawnWebGPUCache" -Target "Z:\Browser-Cache\Chrome-Cache\Default\DawnWebGPUCache"
+New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\Google\Chrome\User Data\Default\GPUCache" -Target "Z:\Browser-Cache\Chrome-Cache\Default\GPUCache"
+New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\Google\Chrome\User Data\Default\Service Worker" -Target "Z:\Browser-Cache\Chrome-Cache\Default\Service Worker"
 
-# PowerShell method:
-New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\Microsoft\Edge\User Data\Default\IndexedDB" -Target "Z:\"
+# User Data Level Caches
+New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\Google\Chrome\User Data\component_crx_cache" -Target "Z:\Browser-Cache\Chrome-Cache\User Data\component_crx_cache"
+New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\Google\Chrome\User Data\extensions_crx_cache" -Target "Z:\Browser-Cache\Chrome-Cache\User Data\extensions_crx_cache"
+New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\Google\Chrome\User Data\GPUPersistentCache" -Target "Z:\Browser-Cache\Chrome-Cache\User Data\GPUPersistentCache"
+New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\Google\Chrome\User Data\GrShaderCache" -Target "Z:\Browser-Cache\Chrome-Cache\User Data\GrShaderCache"
+New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\Google\Chrome\User Data\ShaderCache" -Target "Z:\Browser-Cache\Chrome-Cache\User Data\ShaderCache"
 
-# CMD method:
-mklink /D "%LOCALAPPDATA%\Microsoft\Edge\User Data\Default\IndexedDB" "Z:\"
+### CMD Method (run as admin)
 
-# For Linux
+:: Default Profile Caches
+mklink /D "%LocalAppData%\Google\Chrome\User Data\Default\Cache" "Z:\Browser-Cache\Chrome-Cache\Default\Cache"
+mklink /D "%LocalAppData%\Google\Chrome\User Data\Default\Code Cache" "Z:\Browser-Cache\Chrome-Cache\Default\Code Cache"
+mklink /D "%LocalAppData%\Google\Chrome\User Data\Default\DawnGraphiteCache" "Z:\Browser-Cache\Chrome-Cache\Default\DawnGraphiteCache"
+mklink /D "%LocalAppData%\Google\Chrome\User Data\Default\DawnWebGPUCache" "Z:\Browser-Cache\Chrome-Cache\Default\DawnWebGPUCache"
+mklink /D "%LocalAppData%\Google\Chrome\User Data\Default\GPUCache" "Z:\Browser-Cache\Chrome-Cache\Default\GPUCache"
+mklink /D "%LocalAppData%\Google\Chrome\User Data\Default\Service Worker" "Z:\Browser-Cache\Chrome-Cache\Default\Service Worker"
 
+:: User Data Level Caches
+mklink /D "%LocalAppData%\Google\Chrome\User Data\component_crx_cache" "Z:\Browser-Cache\Chrome-Cache\User Data\component_crx_cache"
+mklink /D "%LocalAppData%\Google\Chrome\User Data\extensions_crx_cache" "Z:\Browser-Cache\Chrome-Cache\User Data\extensions_crx_cache"
+mklink /D "%LocalAppData%\Google\Chrome\User Data\GPUPersistentCache" "Z:\Browser-Cache\Chrome-Cache\User Data\GPUPersistentCache"
+mklink /D "%LocalAppData%\Google\Chrome\User Data\GrShaderCache" "Z:\Browser-Cache\Chrome-Cache\User Data\GrShaderCache"
+mklink /D "%LocalAppData%\Google\Chrome\User Data\ShaderCache" "Z:\Browser-Cache\Chrome-Cache\User Data\ShaderCache"
+
+------------------------------------------------------------------------------------------------------
+
+# Brave
+
+## Default Profile
+
+### PowerShell Method (run as admin)
+
+# Default Profile Caches
+New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\BraveSoftware\Brave-Browser\User Data\Default\Cache" -Target "Z:\Browser-Cache\Brave-Cache\Default\Cache"
+New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\BraveSoftware\Brave-Browser\User Data\Default\Code Cache" -Target "Z:\Browser-Cache\Brave-Cache\Default\Code Cache"
+New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\BraveSoftware\Brave-Browser\User Data\Default\DawnGraphiteCache" -Target "Z:\Browser-Cache\Brave-Cache\Default\DawnGraphiteCache"
+New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\BraveSoftware\Brave-Browser\User Data\Default\DawnWebGPUCache" -Target "Z:\Browser-Cache\Brave-Cache\Default\DawnWebGPUCache"
+New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\BraveSoftware\Brave-Browser\User Data\Default\GPUCache" -Target "Z:\Browser-Cache\Brave-Cache\Default\GPUCache"
+New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\BraveSoftware\Brave-Browser\User Data\Default\Service Worker" -Target "Z:\Browser-Cache\Brave-Cache\Default\Service Worker"
+
+# User Data Level Caches
+New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\BraveSoftware\Brave-Browser\User Data\component_crx_cache" -Target "Z:\Browser-Cache\Brave-Cache\User Data\component_crx_cache"
+New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\BraveSoftware\Brave-Browser\User Data\extensions_crx_cache" -Target "Z:\Browser-Cache\Brave-Cache\User Data\extensions_crx_cache"
+New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\BraveSoftware\Brave-Browser\User Data\GPUPersistentCache" -Target "Z:\Browser-Cache\Brave-Cache\User Data\GPUPersistentCache"
+New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\BraveSoftware\Brave-Browser\User Data\GrShaderCache" -Target "Z:\Browser-Cache\Brave-Cache\User Data\GrShaderCache"
+New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\BraveSoftware\Brave-Browser\User Data\ShaderCache" -Target "Z:\Browser-Cache\Brave-Cache\User Data\ShaderCache"
+
+### CMD Method (run as admin)
+
+:: Default Profile Caches
+mklink /D "%LocalAppData%\BraveSoftware\Brave-Browser\User Data\Default\Cache" "Z:\Browser-Cache\Brave-Cache\Default\Cache"
+mklink /D "%LocalAppData%\BraveSoftware\Brave-Browser\User Data\Default\Code Cache" "Z:\Browser-Cache\Brave-Cache\Default\Code Cache"
+mklink /D "%LocalAppData%\BraveSoftware\Brave-Browser\User Data\Default\DawnGraphiteCache" "Z:\Browser-Cache\Brave-Cache\Default\DawnGraphiteCache"
+mklink /D "%LocalAppData%\BraveSoftware\Brave-Browser\User Data\Default\DawnWebGPUCache" "Z:\Browser-Cache\Brave-Cache\Default\DawnWebGPUCache"
+mklink /D "%LocalAppData%\BraveSoftware\Brave-Browser\User Data\Default\GPUCache" "Z:\Browser-Cache\Brave-Cache\Default\GPUCache"
+mklink /D "%LocalAppData%\BraveSoftware\Brave-Browser\User Data\Default\Service Worker" "Z:\Browser-Cache\Brave-Cache\Default\Service Worker"
+
+:: User Data Level Caches
+mklink /D "%LocalAppData%\BraveSoftware\Brave-Browser\User Data\component_crx_cache" "Z:\Browser-Cache\Brave-Cache\User Data\component_crx_cache"
+mklink /D "%LocalAppData%\BraveSoftware\Brave-Browser\User Data\extensions_crx_cache" "Z:\Browser-Cache\Brave-Cache\User Data\extensions_crx_cache"
+mklink /D "%LocalAppData%\BraveSoftware\Brave-Browser\User Data\GPUPersistentCache" "Z:\Browser-Cache\Brave-Cache\User Data\GPUPersistentCache"
+mklink /D "%LocalAppData%\BraveSoftware\Brave-Browser\User Data\GrShaderCache" "Z:\Browser-Cache\Brave-Cache\User Data\GrShaderCache"
+mklink /D "%LocalAppData%\BraveSoftware\Brave-Browser\User Data\ShaderCache" "Z:\Browser-Cache\Brave-Cache\User Data\ShaderCache"
+
+------------------------------------------------------------------------------------------------------
+
+# Linux (disk-based symlink method)
+
+Delete the original cache folder first.
+
+# Edge
 ln -s "/mnt/FaTbOy/Portables/Browser Cache/Edge-Linux" "$HOME/.cache/microsoft-edge/Default/Cache"
 
-## Brave: Delete the "Cache" folder first
-
-# PowerShell method:
-New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\BraveSoftware\Brave-Browser\User Data\Default\Cache" -Target "E:\Portables\Browser Cache\Brave Cache"
-
-# CMD method:
-mklink /D "%LOCALAPPDATA%\BraveSoftware\Brave-Browser\User Data\Default\Cache" "E:\Portables\Browser Cache\Brave Cache"
-
-## Firefox: Delete the "Profiles" folder first
-
-# PowerShell method:
-New-Item -ItemType SymbolicLink -Path "$env:LocalAppData\Mozilla\Firefox\Profiles" -Target "Z:\"
-
-# CMD method:
-mklink /D "%LOCALAPPDATA%\Mozilla\Firefox\Profiles" "E:\Portables\Browser Cache\Firefox Cache"
-
-# For Linux
-
+# Firefox (delete the "firefox" cache folder first)
 ln -s "/mnt/FaTbOy/Portables/Browser Cache/Firefox-Linux" "$HOME/.cache/mozilla/firefox"
+
+---
+
+# Problematic (do not use)
+
+IndexedDB on the RamDisk for Chromium browsers causes problems if not persistent, so it has been avoided.
+
+$env:LocalAppData\Microsoft\Edge\User Data\Default\IndexedDB
