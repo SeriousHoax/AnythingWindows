@@ -154,6 +154,22 @@ rem - 1 - Always show more details in copy dialog
 
 reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\OperationStatusManager" /v "EnthusiastMode" /t reg_DWORD /d "1" /f
 
+rem - 400 - Menu Show Delay
+
+reg add "HKCU\Control Panel\Desktop" /v "MenuShowDelay" /t REG_SZ /d "100" /f
+
+rem - 400 - Mouse Hover Time
+
+reg add "HKCU\Control Panel\Mouse" /v "MouseHoverTime" /t REG_SZ /d "250" /f
+
+rem - Startup Delay for Startup Apps
+
+reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Serialize" /v "StartupDelayInMsec" /t REG_DWORD /d "1" /f
+
+rem - Disable Waiting for System Idle Before Starting Apps
+
+reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Serialize" /v "WaitForIdleState" /t REG_DWORD /d "0" /f
+
 rem - Disable 260 character limit for file path
 
 reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\FileSystem" /v LongPathsEnabled /t REG_DWORD /d 1 /f
