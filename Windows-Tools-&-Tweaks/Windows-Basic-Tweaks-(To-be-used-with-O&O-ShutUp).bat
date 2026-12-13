@@ -601,6 +601,7 @@ netsh advfirewall firewall add rule name="CCleaner" dir=out action=block program
 netsh advfirewall firewall add rule name="CCleaner" dir=out action=block program="E:\Portables\Ccleaner Portable\x64\CCleanerBugReport.exe" enable=yes
 netsh advfirewall firewall add rule name="Microsoft Compatibility Telemetry" dir=out action=block program="C:\Windows\System32\CompatTelRunner.exe" enable=yes
 netsh advfirewall firewall add rule name="LocalSend" dir=in action=allow program="E:\Portables\LocalSend\localsend_app.exe" enable=yes
+netsh advfirewall firewall add rule name="qbittorrent Portable" dir=in action=allow program="E:\Portables\Scoop\apps\qbittorrent\current\qbittorrent.exe" enable=yes
 netsh advfirewall firewall add rule name="Tixati Portable" dir=in action=allow program="E:\Portables\Tixati Portable\tixati_Windows64bit.exe" enable=yes
 
 rem - Microsoft Defender PUA Protection, Hash Log, Startup Update, Cloud Protection Level and Cloud Timeout Extend
